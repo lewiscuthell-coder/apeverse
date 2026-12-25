@@ -1,0 +1,30 @@
+
+name: Publish APEVERSE VR APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Apeverse VR.apk"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v0.1.${{ github.run_number }}"
+          name: "APEVERSE VR v0.1.${{ github.run_number }}"
+          body: |
+            APEVERSE VR for Meta Quest 2.
+            Download the APK below.
+          files: "Apeverse VR.apk"
+          fail_on_unmatched_files: true
